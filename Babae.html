@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HERizon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#E2B4C1;
+      --primary:#D38C9D;
+      --accent:#F7DAE7;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:Inter,system-ui,Roboto;
+      background:linear-gradient(180deg,#fff 0%, #fffbff 100%);
+      color:#111827;
+      overflow-x:hidden;
+    }
+
+    /* ---------- Splash ---------- */
+    #splash{
+      position:fixed;top:0;left:0;right:0;bottom:0;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      display:flex;flex-direction:column;justify-content:center;align-items:center;
+      z-index:9999;transition:opacity 1s ease;
+      overflow:hidden;
+    }
+    #splash h1{color:white;font-size:40px;font-weight:800;margin-bottom:16px;text-align:center}
+    #splash p{color:white;font-size:18px;text-align:center;max-width:500px;margin-bottom:24px}
+    #enter-btn{
+      background:white;color:var(--primary);padding:12px 20px;border-radius:10px;
+      font-weight:700;cursor:pointer;border:none;transition:0.3s;transform:scale(1)
+    }
+    #enter-btn:hover{background:var(--accent);color:#111827;transform:scale(1.1)}
+
+    .circle{
+      position:absolute;border-radius:50%;opacity:0.5;
+      animation:pulse 6s infinite ease-in-out;
+      transition:transform 0.3s, background 0.3s;
+    }
+    .circle.small{width:40px;height:40px;background:#fff3}
+    .circle.medium{width:80px;height:80px;background:#fff5}
+    .circle.large{width:120px;height:120px;background:#fff2}
+    .circle:hover{background:#fff8;transform:scale(1.3)}
+    @keyframes pulse{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.2)}
+    }
+
+    .container{max-width:var(--max-width);margin:0 auto;padding:28px;display:none;position:relative;z-index:1}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:52px;height:52px;border-radius:12px;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:18px
+    }
+    nav{display:flex;gap:12px;align-items:center}
+    a.btn,a.ghost{
+      padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;transition:transform 0.2s
+    }
+    a.btn{background:var(--primary);color:#fff}
+    a.ghost{background:transparent;border:2px solid var(--primary);color:var(--primary)}
+    a.btn:active,a.ghost:active{transform:scale(0.95)}
+
+    section{margin:48px 0;opacity:0;transform:translateY(40px);transition:all 0.8s ease-out}
+    section.visible{opacity:1;transform:translateY(0)}
+    h2{margin-bottom:16px;color:var(--primary)}
+
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .feature-card{
+      background:var(--card);padding:18px;border-radius:14px;
+      box-shadow:0 8px 30px rgba(15,23,42,0.06);
+      transition:transform 0.3s;
+      display:block;
+      text-decoration:none;
+      color:#111827;
+      font-weight:600;
+    }
+    .feature-card:hover{transform:scale(1.05);color:var(--primary)}
+
+    #hero{
+      text-align:center;padding:80px 20px;border-radius:16px;
+      background:linear-gradient(rgba(255,255,255,0.6),rgba(255,255,255,0.6)),
+        url('https://media.licdn.com/dms/image/v2/D4D12AQGpDgBG2YuLXg/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1678282108860?e=2147483647&v=beta&t=EwC8oaEA5LlHNJsDf3-tLeVMNyFj3VXQT4H62NsYbWA');
+      background-size:cover;background-position:center;
+    }
+    #hero h1{font-size:42px;font-weight:800;color:var(--primary)}
+    #hero p{max-width:600px;margin:16px auto;font-size:18px;color:#333}
+    #hero .actions{margin-top:24px;display:flex;justify-content:center;gap:12px}
+
+    .story-card{
+      background:#fff;padding:16px;border-radius:12px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.06);
+      transition:transform 0.3s;
+    }
+    .story-card:hover{transform:scale(1.05)}
+    .story-card a{text-decoration:none;color:var(--primary);font-weight:700}
+
+    footer{margin-top:36px;padding:20px 0;border-top:1px solid rgba(15,23,42,0.06);color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    .orb{
+      position:fixed;border-radius:50%;opacity:0.15;
+      background:radial-gradient(circle,var(--primary),transparent);
+      animation:float 20s linear infinite;
+      z-index:0;
+    }
+    .orb.one{width:300px;height:300px;top:10%;left:5%}
+    .orb.two{width:200px;height:200px;bottom:15%;right:10%}
+    .orb.three{width:150px;height:150px;top:60%;left:50%}
+    @keyframes float{
+      0%{transform:translateY(0)}
+      50%{transform:translateY(-40px)}
+      100%{transform:translateY(0)}
+    }
+
+    @media (max-width:900px){
+      .grid-2{grid-template-columns:1fr}
+      nav{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Splash -->
+  <div id="splash">
+    <div class="circle small" style="top:10%;left:20%"></div>
+    <div class="circle medium" style="top:40%;left:70%"></div>
+    <div class="circle large" style="bottom:20%;right:30%"></div>
+    <h1>Welcome to HERizon</h1>
+    <p>Celebrating women’s strength, voices, and opportunities. Join us in uplifting stories, resources, and events.</p>
+    <button id="enter-btn">Enter HERizon</button>
+  </div>
+
+  <!-- Main -->
+  <div class="container" id="main-site">
+    <header>
+      <div class="brand">
+        <div class="logo">HR</div>
+        <div>
+          <div style="font-weight:700">HERizon</div>
+          <div style="font-size:12px;color:var(--muted)">Empowering Women</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#hero" class="ghost">Home</a>
+        <a href="#campaigns" class="ghost">Campaigns</a>
+        <a href="#articles" class="ghost">Articles</a>
+        <a href="#resources" class="ghost">Resources</a>
+        <a href="#events" class="ghost">Events</a>
+        <a href="#stories" class="btn">Stories</a>
+      </nav>
+    </header>
+
+    <section id="hero">
+      <h1>Empowering Women, Inspiring Change</h1>
+      <p>Together, we celebrate women’s strength, share their stories, and provide resources to uplift every journey.</p>
+    </section>
+
+    <!-- Campaigns -->
+    <section id="campaigns">
+      <h2>Featured Campaigns</h2>
+      <div class="grid-2">
+        <a href="https://freshstartwomen.org/quick-start-career-training/" target="_blank" class="feature-card">
+          🌸 Community Skills Training
+        </a>
+        <a href="https://www.scholarships.com/financial-aid/college-scholarships/scholarships-by-type/scholarships-for-women" target="_blank" class="feature-card">
+          📚 Scholarship for Girls
+        </a>
+      </div>
+    </section>
+
+    <!-- Articles -->
+    <section id="articles">
+      <h2>Articles & Blogs</h2>
+      <div class="stories-grid">
+        <div class="story-card">
+          <a href="https://www.philstar.com/business/2025/03/09/2426884/women-leading-way-breaking-barriers-philippines-banking-finance" target="_blank">
+            <strong>Breaking Gender Barriers</strong><br>
+            Women leading the way in the Philippines’ banking and finance sector.
+          </a>
+        </div>
+        <div class="story-card">
+          <a href="https://www.trihealth.com/blogs/womens-health/embracing-health-at-every-age" target="_blank">
+            <strong>Health & Wellness for Women</strong><br>
+            Embracing health at every age — mind, body, and spirit.
+          </a>
+        </div>
+        <div class="story-card">
+          <a href="https://m2comms.com/2025/05/20/women-entrepreneurs-in-the-philippines/" target="_blank">
+            <strong>The Rise of Women Entrepreneurs</strong><br>
+            Empowering women to lead businesses and drive innovation.
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stories -->
+    <section id="stories">
+      <h2>Inspiring Stories</h2>
+      <div class="stories-grid">
+        <div class="story-card">
+          <a href="https://www.unwomen.org/en/stories/feature-story/2024/02/how-women-entrepreneurs-are-driving-change" target="_blank">
+            <strong>Rica H.</strong><br>
+            “Starting a ceramics co-op changed our lives.”
+          </a>
+        </div>
+        <div class="story-card">
+          <a href="https://www.weforum.org/agenda/2024/03/empowering-women-in-education/" target="_blank">
+            <strong>Thresha K.</strong><br>
+            “Reading circles opened scholarship pathways.”
+          </a>
+        </div>
+        <div class="story-card">
+          <a href="https://www.unicef.org/stories/young-women-leaders-making-impact/" target="_blank">
+            <strong>Fevy A.</strong><br>
+            “From volunteer to leader in my community.”
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission">
+      <h2>Our Mission</h2>
+      <p>HERizon’s mission is to empower women through education, opportunity, and storytelling—creating a future where every woman can lead, inspire, and thrive without limits.</p>
+    </section>
+
+    <footer>
+      <div>&copy; 2025 HERizon — All rights reserved.</div>
+    </footer>
+  </div>
+
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
+
+  <script>
+    document.getElementById('enter-btn').addEventListener('click',()=>{
+      document.getElementById('splash').style.opacity='0';
+      setTimeout(()=>{
+        document.getElementById('splash').style.display='none';
+        document.getElementById('main-site').style.display='block';
+        revealSections();
+      },1000);
+    });
+
+    document.addEventListener('mousemove',e=>{
+      document.querySelectorAll('.circle').forEach(c=>{
+        const speed=c.classList.contains('small')?20:c.classList.contains('medium')?40:60;
+        const x=(window.innerWidth/2 - e.pageX)/speed;
+        const y=(window.innerHeight/2 - e.pageY)/speed;
+        c.style.transform=`translate(${x}px,${y}px)`;
+      });
+    });
+
+    function revealSections(){
+      const observer=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){entry.target.classList.add('visible');}
+        });
+      },{threshold:0.2});
+      document.querySelectorAll('section').forEach(sec=>observer.observe(sec));
+    }
+  </script>
+</body>
+</html>
